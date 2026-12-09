@@ -1,0 +1,25 @@
+.resources { padding-top: 37px; }
+.resources h1 { font-size: 32px; line-height: 36px; }
+.resources__subtitle { margin-top: 8px; font-size: 15px; line-height: 22px; color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 22px 0 24px; }
+.toolbar > .chips { padding-bottom: 0; }
+.toolbar > .chips .chip { margin-bottom: 0; position: relative; top: -0.5px; }
+.toolbar__fields { display: flex; flex-wrap: wrap; gap: 12px; }
+.toolbar__fields input { height: 40px; font-size: 14px; border-radius: 8px; }
+.field--date input { width: 151px; }
+.field--search input { width: 220px; }
+.resource-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-bottom: 40px; }
+.resource { display: flex; flex-direction: column; padding: 18px; }
+.resource__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 23px; }
+.resource__top .badge { white-space: normal; }
+.resource__top .eyebrow { flex-shrink: 0; }
+.resource h2 { margin: 15px 0 3px; font-size: 20px; font-weight: 600; line-height: 26px; }
+.resource p { font-size: 14px; line-height: 23px; color: var(--muted); }
+.resource__action { margin-top: auto; padding-top: 12px; }
+
+@media (max-width: 1080px) { .resource-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .resource-grid { grid-template-columns: 1fr; }
+  .toolbar__fields, .toolbar__fields .field, .toolbar__fields input { width: 100%; }
+}

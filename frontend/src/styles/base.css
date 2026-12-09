@@ -1,0 +1,31 @@
+:root {
+  --bg: #f5f6f1;
+  --surface: #fefefe;
+  --ink: #16171c;
+  --label: #3f4149;
+  --muted: #5c5e66;
+  --border: #e4e5df;
+  --border-strong: #d6d8d1;
+  --track: #e9eae4;
+  --disabled: #f0f1ec;
+  --primary: #2245d7;
+  --primary-dark: #1c34a6;
+  --primary-soft: #edeffc;
+  --success-bg: #e2f4e8;
+  --success: #175c33;
+  --warning-bg: #fcefcd;
+  --warning: #7a4100;
+  --danger: #b3261e;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-title: 'Space Grotesk', var(--font-body);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid #8fa2f0; outline-offset: 2px; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+@media (max-width: 760px) { .container { padding: 0 16px; } }

@@ -1,0 +1,35 @@
+services:
+  reservation-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: reservation_db
+      POSTGRES_USER: ${DB_USERNAME:-reservation_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}
+    volumes:
+      - reservation-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  reservation-service:
+    build: .
+    depends_on:
+      reservation-db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://reservation-db:5432/reservation_db
+      DB_USERNAME: ${DB_USERNAME:-reservation_user}
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_AUTH_MODE: ${APP_AUTH_MODE:-user-service}
+      USER_SERVICE_URL: ${USER_SERVICE_URL:-http://host.docker.internal:8081/api}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:4173}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      # Local machine only.
+      - "127.0.0.1:8083:8083"
+
+volumes:
+  reservation-db-data:
