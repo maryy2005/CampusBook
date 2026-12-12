@@ -1,0 +1,23 @@
+# "local" profile: run WITHOUT Docker and WITHOUT PostgreSQL (in-memory H2, data lost on stop).
+# Also used by the tests. LOCAL DEVELOPMENT ONLY.
+#   mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+spring:
+  datasource:
+    url: jdbc:h2:mem:user_db;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    # Development-only secret: never used outside this profile.
+    secret: local-dev-only-campusbook-secret-not-for-docker
+  admin:
+    email: admin@uiz.ac.ma
+    password: Admin12345
+
+# Listen on this computer only.
+server:
+  address: 127.0.0.1

@@ -1,0 +1,36 @@
+# Default profile (Docker / PostgreSQL). Every value comes from an environment variable.
+# Secrets (DB_PASSWORD, JWT_SECRET, ADMIN_PASSWORD) have NO default on purpose: put them in .env (see .env.example).
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/user_db}
+    username: ${DB_USERNAME:user_service}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      # Creates/updates the "users" table from the entity.
+      ddl-auto: ${DB_DDL_AUTO:update}
+    open-in-view: false
+  # Dates: Jackson 3 (Spring Boot 4) writes Instant as ISO-8601 ("2026-12-10T14:00:00Z").
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    issuer: campusbook-user-service
+    expiration: ${JWT_EXPIRATION:1h}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  cors:
+    # React dev server (5173) and preview (4173), like the Reservation Service.
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:4173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
