@@ -1,4 +1,4 @@
-/** Central API configuration. URLs come from environment variables (see .env.example). */
+﻿/** Central API configuration. URLs come from environment variables (see .env.example). */
 const env = import.meta.env;
 const trimTrailingSlash = (url) => {
   let normalized = url;
@@ -7,6 +7,7 @@ const trimTrailingSlash = (url) => {
 };
 
 export const USE_MOCKS = env.VITE_USE_MOCKS === 'true';
+export const USE_DEMO_AUTH = env.VITE_USE_DEMO_AUTH === 'true';
 
 export const API_URLS = Object.fromEntries(
   Object.entries({
@@ -26,3 +27,4 @@ export const HEALTH_URLS = Object.fromEntries(
 );
 
 export const DEMO_NOW = env.VITE_DEMO_NOW || '2026-12-01T08:00:00';
+
