@@ -1,5 +1,5 @@
-
-import { USE_MOCKS } from '../config/api';
+﻿
+import { USE_DEMO_AUTH } from '../config/api';
 import { request } from './apiClient';
 import { storage } from '../utils/storage';
 
@@ -10,7 +10,7 @@ const DEMO_ACCOUNTS = {
       firstName: 'Lamin',
       lastName: 'Ahmad',
       email: 'lamin.ahmad@edu.uiz.ac.ma',
-      role: 'Étudiant',
+      role: 'Ã‰tudiant',
     },
   },
 
@@ -32,7 +32,7 @@ export const userService = {
     const normalizedEmail = email.trim().toLowerCase();
 
     // Real backend authentication (for later).
-    if (!USE_MOCKS) {
+    if (!USE_DEMO_AUTH) {
       const session = await request('user', '/auth/login', {
         method: 'POST',
         body: { email: normalizedEmail, password },
@@ -63,11 +63,11 @@ export const userService = {
 
     if (!email?.endsWith('@edu.uiz.ac.ma')) {
       throw new Error(
-        'Veuillez utiliser votre adresse académique @edu.uiz.ac.ma.'
+        'Veuillez utiliser votre adresse acadÃ©mique @edu.uiz.ac.ma.'
       );
     }
 
-    if (!USE_MOCKS) {
+    if (!USE_DEMO_AUTH) {
       return request('user', '/auth/register', {
         method: 'POST',
         body: { ...profile, email, password },
@@ -75,7 +75,7 @@ export const userService = {
     }
 
     throw new Error(
-      "L'inscription est désactivée pendant cette démonstration. Utilisez le compte étudiant fourni."
+      "L'inscription est dÃ©sactivÃ©e pendant cette dÃ©monstration. Utilisez le compte Ã©tudiant fourni."
     );
   },
 
@@ -84,8 +84,9 @@ export const userService = {
   },
 
   getProfile() {
-    return USE_MOCKS
+    return USE_DEMO_AUTH
       ? Promise.resolve(storage.get('session')?.user)
       : request('user', '/users/me');
   },
 };
+
