@@ -1,0 +1,23 @@
+.reservations { padding: 28px 0 40px; }
+.reservations > .banner { margin-bottom: 23px; }
+.reservations__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 23px; }
+.reservations__head h1 { font-size: 32px; line-height: 43px; }
+.segmented { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--track); }
+.segmented button { height: 37px; padding: 0 15px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; font-weight: 500; color: var(--label); }
+.segmented button[aria-pressed='true'] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 8%); }
+.reservation-list { display: grid; gap: 12px; list-style: none; }
+.reservation { display: flex; align-items: center; gap: 18px; min-height: 106px; padding: 16px 18px; }
+.reservation__date { flex-shrink: 0; width: 64px; height: 73px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; background: var(--primary-soft); color: var(--primary-dark); font-size: 12px; font-weight: 600; line-height: 16px; text-transform: uppercase; }
+.reservation__date strong { font-family: var(--font-title); font-size: 22px; line-height: 26px; }
+.reservation__main { flex: 1; min-width: 0; }
+.reservation h2 { font-size: 19px; font-weight: 600; line-height: 24px; }
+.reservation p { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.reservation__side { display: flex; align-items: center; gap: 17px; }
+.reservation__side .badge { height: 26px; font-size: 13px; padding: 0 11px; }
+.reservation__side .btn { min-width: 83px; height: 40px; font-weight: 500; }
+
+@media (max-width: 760px) {
+  .reservation { flex-wrap: wrap; gap: 12px 14px; }
+  .reservation__side { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .reservation__side .badge { height: auto; min-height: 26px; white-space: normal; padding: 4px 11px; }
+}
