@@ -1,0 +1,29 @@
+.header { display: flex; align-items: center; height: 63px; padding: 0 40px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-title); font-size: 20px; font-weight: 700; }
+.logo__mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--primary); color: #fff; }
+.logo--inverted .logo__mark { width: 37px; height: 37px; background: #fff; color: var(--primary); }
+.nav { display: flex; gap: 5px; margin-left: 29px; }
+.nav a { display: flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--label); white-space: nowrap; }
+.nav a.active { background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; }
+.header__right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.status { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 13px; color: var(--label); white-space: pre; }
+.status__dot { width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #17a34a; }
+.status__dot--warn { background: #d97706; }
+.user { position: relative; }
+.user__button { display: flex; align-items: center; gap: 10px; border: 0; background: none; text-align: left; }
+.user__avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; }
+.user__text { display: flex; flex-direction: column; line-height: 15px; }
+.user__text strong { font-size: 14px; font-weight: 600; }
+.user__text small { font-size: 12px; color: var(--muted); }
+.user__logout { position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface); font-size: 14px; white-space: nowrap; box-shadow: 0 8px 20px rgb(0 0 0 / 10%); }
+
+@media (max-width: 760px) {
+  .header { flex-wrap: wrap; height: auto; padding: 12px 16px 8px; row-gap: 8px; }
+  .nav { order: 3; width: 100%; margin-left: 0; }
+  .status__label, .user__text { display: none; }
+}
+
+.user__text { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 900px) {
+  .status__label { display: none; }
+}
